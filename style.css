@@ -7,3 +7,6 @@
 .zer0-guided-dialog button{min-height:44px;min-width:90px;color:#fff;background:#373d4c;border:1px solid #b4b9c6;border-radius:6px;}
 
 #zer0-guided-actions[hidden]{display:none!important;}
+
+/* Composer is deliberately unavailable while VN is stepping through a response. */
+html.st-lab-vn-stepping #zer0-guided-actions{display:none!important;}

@@ -1,7 +1,7 @@
 // Native SillyTavern guided swipes; presentation only, no CM calls or persistence.
 import {isGenerating,isMessageSwipeable,getOverswipeBehavior,swipeState} from '../../../../script.js';
 const KEY='zer0-guided-swipe-one-shot';
-const QA_ONLY=true;
+const QA_ONLY=false;
 let running=false;
 const ctx=()=>SillyTavern.getContext();
 const clear=()=>ctx().setExtensionPrompt(KEY,'',1,0,false,0);
@@ -32,6 +32,7 @@ async function run(mode,s,text){
  try{
   await c.swipe.to(null,'right',{message:s.m,forceMesId:s.i,forceSwipeId:s.count,forceDuration:0});
   if(!captured)throw Error('Guidance was not applied. Please check the selected swipe before retrying.');
+  const result=ctx().chat.at(-1);if(ctx().chatId===s.id && result===s.m && (!result.mes?.trim() || /^\s*[.\u2026]+\s*$/.test(result.mes)))toastr.warning('The model returned no usable text. Your original swipe is preserved; select it from swipe history. No automatic retry was made.');
  }finally{
   clear();events.removeListener(types.GENERATION_STARTED,started);events.removeListener(types.GENERATE_AFTER_DATA,assembled);events.removeListener(types.CHAT_CHANGED,changed);running=false;
  }
@@ -55,6 +56,6 @@ function mount(){
   const b=document.createElement('button');b.className='menu_button interactable';b.type='button';b.textContent=name;b.onclick=()=>open(mode);bar.append(b);
  }
  const anchor=document.getElementById('nonQRFormItems');if(anchor?.parentElement)anchor.after(bar);else form.append(bar);
- const visibility=()=>{bar.hidden=QA_ONLY&&!/^(Zer0 — Server State QA \(disposable\)|Guided Native QA)/.test(ctx().chatId||'');};visibility();ctx().eventSource.on(ctx().eventTypes.CHAT_CHANGED,visibility);
+ const visibility=()=>{const c=ctx();bar.hidden=!c.chatId||c.groupId!=null||(QA_ONLY&&!/^(Zer0 — Server State QA \(disposable\)|Guided Native QA)/.test(c.chatId||''));};visibility();ctx().eventSource.on(ctx().eventTypes.CHAT_CHANGED,visibility);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
