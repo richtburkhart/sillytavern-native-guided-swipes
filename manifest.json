@@ -1,10 +1,10 @@
 {
   "display_name": "Guided Regeneration",
   "loading_order": 110,
-  "js": "guided-swipes-017.js",
-  "css": "guided-swipes-017.css",
+  "js": "guided-swipes-018.js",
+  "css": "guided-swipes-018.css",
   "author": "Zer0",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "minimum_client_version": "1.19.0",
   "auto_update": false
 }
